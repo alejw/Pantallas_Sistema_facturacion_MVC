@@ -1,0 +1,17 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Manejo del logout
+    document.getElementById('logout').addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch('/auth/logout', {
+                method: 'POST'
+            });
+            if (response.ok) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            alert('Error al cerrar sesión');
+        }
+    });
+</script>

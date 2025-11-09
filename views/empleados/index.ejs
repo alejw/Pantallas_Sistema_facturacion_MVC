@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../partials/head', { title: 'Gestión de Empleados' }) %>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Gestión de Empleados</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#empleadoModal">
+                <i class="fas fa-plus"></i> Nuevo Empleado
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="empleadosTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Crear/Editar Empleado -->
+    <div class="modal fade" id="empleadoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Nuevo Empleado</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="empleadoForm">
+                        <input type="hidden" id="idEmpleado">
+                        <div class="mb-3">
+                            <label for="strNombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="strNombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="numDocumento" class="form-label">Documento</label>
+                            <input type="text" class="form-control" id="numDocumento" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="strDireccion" class="form-label">Dirección</label>
+                            <input type="text" class="form-control" id="strDireccion">
+                        </div>
+                        <div class="mb-3">
+                            <label for="strTelefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="strTelefono">
+                        </div>
+                        <div class="mb-3">
+                            <label for="strEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="strEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="idRolEmpleado" class="form-label">Rol</label>
+                            <select class="form-control" id="idRolEmpleado" required>
+                                <option value="1">Administrador</option>
+                                <option value="2">Vendedor</option>
+                                <option value="3">Bodeguero</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dtmIngreso" class="form-label">Fecha de Ingreso</label>
+                            <input type="date" class="form-control" id="dtmIngreso" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="strDatosAdicionales" class="form-label">Datos Adicionales</label>
+                            <textarea class="form-control" id="strDatosAdicionales"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="saveEmpleado">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/scripts') %>
+    <script src="/js/empleados.js"></script>
+</body>
+</html>
